@@ -88,55 +88,32 @@ async function checkClawdStatus() {
     const statusDetail = document.getElementById('statusDetail');
     const activityBadge = document.getElementById('activityBadge');
     
-    try {
-        // Try to ping Gateway
-        const response = await fetch(`${CONFIG.gatewayUrl}/api/status`, {
-            headers: {
-                'Authorization': `Bearer ${CONFIG.gatewayToken}`
-            },
-            mode: 'cors'
-        }).catch(() => null);
-        
-        if (response && response.ok) {
-            const data = await response.json();
-            
-            if (state.currentTask) {
-                indicator.className = 'status-indicator working';
-                indicator.innerHTML = '⚙️';
-                statusText.textContent = 'يعمل على مهمة';
-                statusDetail.textContent = state.currentTask.title || 'مهمة قيد التنفيذ';
-                activityBadge.textContent = 'WORKING';
-                activityBadge.className = 'badge badge-live';
-            } else {
-                indicator.className = 'status-indicator online';
-                indicator.innerHTML = '✓';
-                statusText.textContent = 'متصل وجاهز';
-                statusDetail.textContent = 'في انتظار الأوامر';
-                activityBadge.textContent = 'READY';
-                activityBadge.className = 'badge badge-live';
-            }
-        } else {
-            throw new Error('Gateway not responding');
-        }
-    } catch (error) {
-        // Check if we have recent activity in localStorage
-        const lastActivity = localStorage.getItem('lastClawdActivity');
-        const fiveMinutesAgo = Date.now() - (5 * 60 * 1000);
-        
-        if (lastActivity && parseInt(lastActivity) > fiveMinutesAgo) {
-            indicator.className = 'status-indicator online';
-            indicator.innerHTML = '✓';
-            statusText.textContent = 'نشط';
-            statusDetail.textContent = 'آخر نشاط: منذ قليل';
-        } else {
-            indicator.className = 'status-indicator offline';
-            indicator.innerHTML = '✕';
-            statusText.textContent = 'غير متصل';
-            statusDetail.textContent = 'لا يمكن الوصول للـ Gateway';
-            activityBadge.textContent = 'OFFLINE';
-            activityBadge.className = 'badge';
-            activityBadge.style.background = '#ef4444';
-        }
+    // Check localStorage for status updates from Telegram
+    const savedStatus = localStorage.getItem('clawdStatus');
+    const lastActivity = localStorage.getItem('lastClawdActivity');
+    const fiveMinutesAgo = Date.now() - (5 * 60 * 1000);
+    
+    if (state.currentTask) {
+        indicator.className = 'status-indicator working';
+        indicator.innerHTML = '⚙️';
+        statusText.textContent = 'يعمل على مهمة';
+        statusDetail.textContent = state.currentTask.title || 'مهمة قيد التنفيذ';
+        activityBadge.textContent = 'WORKING';
+        activityBadge.className = 'badge badge-live';
+    } else if (lastActivity && parseInt(lastActivity) > fiveMinutesAgo) {
+        indicator.className = 'status-indicator online';
+        indicator.innerHTML = '✓';
+        statusText.textContent = 'نشط';
+        statusDetail.textContent = 'تواصل عبر Telegram';
+        activityBadge.textContent = 'ACTIVE';
+        activityBadge.className = 'badge badge-live';
+    } else {
+        indicator.className = 'status-indicator online';
+        indicator.innerHTML = '📱';
+        statusText.textContent = 'متاح عبر Telegram';
+        statusDetail.textContent = 'أرسل رسالة للتفاعل';
+        activityBadge.textContent = 'TELEGRAM';
+        activityBadge.className = 'badge badge-live';
     }
 }
 
