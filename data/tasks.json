@@ -1,5 +1,14 @@
 [
   {
+    "id": 5,
+    "title": "🏠 منصة المسوقين - Affiliate Platform",
+    "description": "منصة تربط أصحاب الشقق بالمسوقين عبر نظام أكواد خصم وعمولات",
+    "priority": "high",
+    "status": "pending",
+    "project": "Marketer Platform",
+    "created": "2026-01-29T08:52:00.000Z"
+  },
+  {
     "id": 1,
     "title": "إنشاء Dashboard احترافي",
     "description": "لوحة تحكم شاملة لمتابعة Clawd وإدارة المهام",
