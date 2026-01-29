@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🤖 Clawd Command Center</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">🤖</span>
+                <h1>Clawd Command Center</h1>
+            </div>
+            <div class="header-actions">
+                <span class="last-update" id="lastUpdate">آخر تحديث: --</span>
+                <button class="btn btn-refresh" onclick="refreshAll()">🔄 تحديث</button>
+            </div>
+        </header>
+
+        <!-- Status Bar -->
+        <section class="status-bar" id="statusBar">
+            <div class="status-card status-main">
+                <div class="status-indicator" id="statusIndicator"></div>
+                <div class="status-info">
+                    <h3 id="statusText">جاري الفحص...</h3>
+                    <p id="statusDetail">يتم التحقق من حالة Clawd</p>
+                </div>
+            </div>
+            <div class="status-card">
+                <span class="stat-icon">📊</span>
+                <div class="stat-info">
+                    <span class="stat-value" id="tasksCount">0</span>
+                    <span class="stat-label">مهام نشطة</span>
+                </div>
+            </div>
+            <div class="status-card">
+                <span class="stat-icon">✅</span>
+                <div class="stat-info">
+                    <span class="stat-value" id="completedCount">0</span>
+                    <span class="stat-label">منجزة اليوم</span>
+                </div>
+            </div>
+            <div class="status-card">
+                <span class="stat-icon">⚠️</span>
+                <div class="stat-info">
+                    <span class="stat-value" id="issuesCount">0</span>
+                    <span class="stat-label">مشاكل مسجلة</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Current Activity -->
+            <section class="panel activity-panel">
+                <div class="panel-header">
+                    <h2>⚡ النشاط الحالي</h2>
+                    <span class="badge badge-live" id="activityBadge">LIVE</span>
+                </div>
+                <div class="panel-content">
+                    <div class="current-task" id="currentTask">
+                        <div class="task-status">
+                            <div class="pulse-dot"></div>
+                            <span id="currentTaskStatus">في انتظار الأوامر</span>
+                        </div>
+                        <div class="task-details" id="currentTaskDetails">
+                            <p>لا يوجد مهمة قيد التنفيذ حالياً</p>
+                        </div>
+                        <div class="task-progress" id="taskProgress" style="display: none;">
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="progressFill"></div>
+                            </div>
+                            <span class="progress-text" id="progressText">0%</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tasks Queue -->
+            <section class="panel tasks-panel">
+                <div class="panel-header">
+                    <h2>📋 قائمة المهام</h2>
+                    <button class="btn btn-small" onclick="openTaskModal()">+ إضافة مهمة</button>
+                </div>
+                <div class="panel-content">
+                    <div class="tasks-filter">
+                        <button class="filter-btn active" data-filter="all">الكل</button>
+                        <button class="filter-btn" data-filter="pending">معلقة</button>
+                        <button class="filter-btn" data-filter="in-progress">قيد التنفيذ</button>
+                        <button class="filter-btn" data-filter="completed">منجزة</button>
+                    </div>
+                    <div class="tasks-list" id="tasksList">
+                        <!-- Tasks will be loaded here -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Projects Overview -->
+            <section class="panel projects-panel">
+                <div class="panel-header">
+                    <h2>🚀 المشاريع</h2>
+                    <button class="btn btn-small" onclick="openProjectModal()">+ مشروع جديد</button>
+                </div>
+                <div class="panel-content">
+                    <div class="projects-grid" id="projectsGrid">
+                        <!-- Projects will be loaded here -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Notes & Feedback -->
+            <section class="panel notes-panel">
+                <div class="panel-header">
+                    <h2>📝 ملاحظاتي لـ Clawd</h2>
+                </div>
+                <div class="panel-content">
+                    <textarea class="notes-input" id="userNotes" placeholder="اكتب ملاحظاتك هنا... سيقرأها Clawd ويتبعها"></textarea>
+                    <button class="btn btn-primary" onclick="saveNotes()">💾 حفظ الملاحظات</button>
+                </div>
+            </section>
+
+            <!-- Issues & Lessons Log -->
+            <section class="panel issues-panel">
+                <div class="panel-header">
+                    <h2>🐛 سجل المشاكل والدروس المستفادة</h2>
+                    <button class="btn btn-small" onclick="openIssueModal()">+ تسجيل مشكلة</button>
+                </div>
+                <div class="panel-content">
+                    <div class="issues-list" id="issuesList">
+                        <!-- Issues will be loaded here -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Future Improvements -->
+            <section class="panel improvements-panel">
+                <div class="panel-header">
+                    <h2>🔮 أفكار التطوير المستقبلي</h2>
+                </div>
+                <div class="panel-content">
+                    <div class="improvements-list" id="improvementsList">
+                        <!-- Improvements will be loaded here -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Activity Timeline -->
+            <section class="panel timeline-panel">
+                <div class="panel-header">
+                    <h2>📅 سجل الأحداث</h2>
+                </div>
+                <div class="panel-content">
+                    <div class="timeline" id="timeline">
+                        <!-- Timeline events will be loaded here -->
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Clawd Command Center v1.0 | محمد بن سعود 🇸🇦</p>
+        </footer>
+    </div>
+
+    <!-- Task Modal -->
+    <div class="modal" id="taskModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>إضافة مهمة جديدة</h3>
+                <button class="modal-close" onclick="closeTaskModal()">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>عنوان المهمة</label>
+                    <input type="text" id="taskTitle" placeholder="مثال: إنشاء تقرير عن...">
+                </div>
+                <div class="form-group">
+                    <label>الوصف والتفاصيل</label>
+                    <textarea id="taskDescription" placeholder="اشرح المهمة بالتفصيل..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>الأولوية</label>
+                    <select id="taskPriority">
+                        <option value="low">منخفضة</option>
+                        <option value="medium" selected>متوسطة</option>
+                        <option value="high">عالية</option>
+                        <option value="urgent">عاجلة 🔥</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>المشروع المرتبط</label>
+                    <select id="taskProject">
+                        <option value="">بدون مشروع</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn" onclick="closeTaskModal()">إلغاء</button>
+                <button class="btn btn-primary" onclick="saveTask()">حفظ المهمة</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Issue Modal -->
+    <div class="modal" id="issueModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>تسجيل مشكلة / درس مستفاد</h3>
+                <button class="modal-close" onclick="closeIssueModal()">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>النوع</label>
+                    <select id="issueType">
+                        <option value="bug">🐛 مشكلة/خطأ</option>
+                        <option value="lesson">📚 درس مستفاد</option>
+                        <option value="improvement">💡 فكرة تحسين</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>العنوان</label>
+                    <input type="text" id="issueTitle" placeholder="وصف مختصر...">
+                </div>
+                <div class="form-group">
+                    <label>التفاصيل</label>
+                    <textarea id="issueDescription" placeholder="اشرح المشكلة أو الدرس بالتفصيل..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>الحل / الإجراء المتخذ</label>
+                    <textarea id="issueSolution" placeholder="كيف تم حل المشكلة أو ماذا تعلمنا؟"></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn" onclick="closeIssueModal()">إلغاء</button>
+                <button class="btn btn-primary" onclick="saveIssue()">حفظ</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Project Modal -->
+    <div class="modal" id="projectModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>مشروع جديد</h3>
+                <button class="modal-close" onclick="closeProjectModal()">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>اسم المشروع</label>
+                    <input type="text" id="projectName" placeholder="مثال: تطبيق RunTerra">
+                </div>
+                <div class="form-group">
+                    <label>الوصف</label>
+                    <textarea id="projectDescription" placeholder="وصف المشروع والهدف منه..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>الحالة</label>
+                    <select id="projectStatus">
+                        <option value="planning">📝 تخطيط</option>
+                        <option value="in-progress">🔨 قيد التنفيذ</option>
+                        <option value="testing">🧪 اختبار</option>
+                        <option value="completed">✅ مكتمل</option>
+                        <option value="paused">⏸️ متوقف</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn" onclick="closeProjectModal()">إلغاء</button>
+                <button class="btn btn-primary" onclick="saveProject()">حفظ المشروع</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+[
+  {
+    "id": 1,
+    "title": "إنشاء Dashboard احترافي",
+    "description": "لوحة تحكم شاملة لمتابعة Clawd وإدارة المهام",
+    "priority": "high",
+    "status": "completed",
+    "project": "Clawd Dashboard",
+    "created": "2026-01-29T08:00:00.000Z",
+    "completedAt": "2026-01-29T08:30:00.000Z"
+  },
+  {
+    "id": 2,
+    "title": "إعداد خطة تطوير $1000",
+    "description": "خطة شاملة لتطوير إمكانيات Clawd",
+    "priority": "high",
+    "status": "in-progress",
+    "project": "Clawd Development",
+    "created": "2026-01-29T08:00:00.000Z"
+  },
+  {
+    "id": 3,
+    "title": "تنظيم ملفات BinSaudBot",
+    "description": "هيكلة احترافية للملفات والمجلدات",
+    "priority": "medium",
+    "status": "in-progress",
+    "project": null,
+    "created": "2026-01-29T08:00:00.000Z"
+  },
+  {
+    "id": 4,
+    "title": "نظام بحث شامل",
+    "description": "بحث في يوتيوب والمواقع مع تقارير مفصلة",
+    "priority": "medium",
+    "status": "pending",
+    "project": "Clawd Development",
+    "created": "2026-01-29T08:00:00.000Z"
+  }
+]

@@ -1,0 +1,41 @@
+[
+  {
+    "id": 1,
+    "name": "RunTerra",
+    "description": "تطبيق موبايل للركض والتمارين الرياضية",
+    "status": "in-progress",
+    "progress": 40,
+    "created": "2026-01-28T00:00:00.000Z",
+    "futureImprovements": [
+      "إضافة خرائط تفاعلية",
+      "ربط مع أجهزة اللياقة",
+      "نظام تحديات اجتماعية"
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Clawd Dashboard",
+    "description": "لوحة تحكم لمتابعة وإدارة Clawd",
+    "status": "completed",
+    "progress": 100,
+    "created": "2026-01-29T08:00:00.000Z",
+    "futureImprovements": [
+      "إضافة رسوم بيانية",
+      "تنبيهات Push",
+      "تطبيق موبايل"
+    ]
+  },
+  {
+    "id": 3,
+    "name": "Clawd Development",
+    "description": "تطوير وتحسين قدرات Clawd",
+    "status": "in-progress",
+    "progress": 20,
+    "created": "2026-01-29T08:00:00.000Z",
+    "futureImprovements": [
+      "Whisper للصوتيات",
+      "إنتاج فيديو",
+      "GPT-4 Vision"
+    ]
+  }
+]
